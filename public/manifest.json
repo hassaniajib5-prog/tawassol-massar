@@ -1,0 +1,17 @@
+{
+  "name": "Tawassol MASSAR — تواصل مسار",
+  "short_name": "Tawassol",
+  "description": "Envoi rapide de messages WhatsApp aux parents d'élèves à partir des fichiers Excel MASSAR.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

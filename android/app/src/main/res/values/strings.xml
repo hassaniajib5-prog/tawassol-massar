@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tawassol MASSAR</string>
+    <string name="title_activity_main">Tawassol MASSAR</string>
+    <string name="package_name">ma.tawassol.massar</string>
+    <string name="custom_url_scheme">ma.tawassol.massar</string>
+</resources>

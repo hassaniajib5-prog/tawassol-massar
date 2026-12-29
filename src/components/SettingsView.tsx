@@ -249,12 +249,19 @@ export function SettingsView({
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => {
-              exportBackupJson(data);
-              onToast(
-                uiLang === 'fr' ? 'Sauvegarde JSON téléchargée' : 'تم تحميل النسخة الاحتياطية',
-                'success'
-              );
+            onClick={async () => {
+              try {
+                await exportBackupJson(data);
+                onToast(
+                  uiLang === 'fr' ? 'Sauvegarde JSON prête' : 'ملف النسخة الاحتياطية جاهز',
+                  'success'
+                );
+              } catch (err) {
+                onToast(
+                  err instanceof Error ? err.message : 'Export error',
+                  'error'
+                );
+              }
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs"
           >

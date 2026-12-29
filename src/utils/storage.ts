@@ -1,5 +1,6 @@
 import * as XLSX from 'xlsx';
 import type { AppData, AppSettings, MessageLog } from '../types';
+import { exportBinaryFile, exportTextFile } from './fileExport';
 import { DEFAULT_ACTIONS } from './templates';
 
 const STORAGE_KEY = 'tawassol_massar_v1';
@@ -67,14 +68,10 @@ export function saveAppData(data: AppData): void {
   }
 }
 
-export function exportBackupJson(data: AppData): void {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `tawassol-massar-sauvegarde-${getTodayIso()}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+export async function exportBackupJson(data: AppData): Promise<void> {
+  const filename = `tawassol-massar-sauvegarde-${getTodayIso()}.json`;
+  const content = JSON.stringify(data, null, 2);
+  await exportTextFile(filename, content, 'application/json', filename);
 }
 
 export async function importBackupJson(file: File): Promise<AppData> {
@@ -129,5 +126,12 @@ export function exportHistoryToExcel(logs: MessageLog[]): void {
     { wch: 50 },
   ];
   XLSX.utils.book_append_sheet(wb, ws, 'Historique_WhatsApp');
-  XLSX.writeFile(wb, `Historique_Tawassol_${getTodayIso()}.xlsx`);
+  const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer;
+  const filename = `Historique_Tawassol_${getTodayIso()}.xlsx`;
+  void exportBinaryFile(
+    filename,
+    new Uint8Array(out),
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    filename
+  );
 }

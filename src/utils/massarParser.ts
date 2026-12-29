@@ -6,6 +6,7 @@ import type {
   SheetMetadata,
   Student,
 } from '../types';
+import { exportBinaryFile } from './fileExport';
 import { parseMoroccanPhone } from './phone';
 
 const FIELD_KEYWORDS: Record<MappingField, string[]> = {
@@ -667,5 +668,11 @@ export function downloadSampleMassarExcel(): void {
   ];
   XLSX.utils.book_append_sheet(wb, ws2, '3APIC-2');
 
-  XLSX.writeFile(wb, 'Exemple_MASSAR_Tawassol.xlsx');
+  const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer;
+  void exportBinaryFile(
+    'Exemple_MASSAR_Tawassol.xlsx',
+    new Uint8Array(out),
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'Exemple_MASSAR_Tawassol.xlsx'
+  );
 }
